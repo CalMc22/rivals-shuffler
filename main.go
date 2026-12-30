@@ -33,6 +33,7 @@ func main() {
 		edge := filepath.Join(root, "Microsoft", "Edge", "Application", "msedge.exe")
 		if _, err := os.Stat(edge); err == nil {
 			if exec.Command(edge, "--app="+link, "--user-data-dir="+filepath.Join(dir, "profile"), "--no-first-run", "--window-size=960,900").Start() == nil {
+				brandWindow()
 				return
 			}
 		}
